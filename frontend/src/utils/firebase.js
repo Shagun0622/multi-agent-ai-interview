@@ -1,20 +1,19 @@
 
 import { initializeApp } from "firebase/app";
-import {getAuth, GoogleAuthProvider} from "firebase/auth"
-const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_APIKEY,
-  authDomain: "interview-75dd2.firebaseapp.com",
-  projectId: "interview-75dd2",
-  storageBucket: "interview-75dd2.firebasestorage.app",
-  messagingSenderId: "201565113540",
-  appId: "1:201565113540:web:178781f632b8cd79c30d91"
-};
+import { getAuth, GoogleAuthProvider } from "firebase/auth";
 
+const firebaseConfig = {
+  apiKey: "AIzaSyDzVDvQImUyTqIQVEWJnYytB4ffuiK2uw0",
+  authDomain: "fresherai-prod.firebaseapp.com",
+  projectId: "fresherai-prod",
+  storageBucket: "fresherai-prod.firebasestorage.app",
+  messagingSenderId: "687878933006",
+  appId: "1:687878933006:web:2c6d411ef1e900d8460a5f"
+};
 
 const app = initializeApp(firebaseConfig);
 
-const auth = getAuth(app)
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
 
-const provider = new GoogleAuthProvider()
-
-export {auth , provider}
+export { auth, provider };
