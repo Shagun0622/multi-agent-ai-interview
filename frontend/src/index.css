@@ -36,6 +36,17 @@ input:focus, textarea:focus, select:focus { outline: none; }
   50%, 100% { transform: translateX(300%); }
 }
 
+.loading-shimmer {
+  background: linear-gradient(100deg, #f0f0f0 20%, #fafafa 42%, #f0f0f0 64%);
+  background-size: 250% 100%;
+  animation: loading-shimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes loading-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -150% 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
