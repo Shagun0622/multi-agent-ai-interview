@@ -1,10 +1,11 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import ResumeForm from '../components/resume/ResumeForm'
 import initialData from '../components/resume/initialData'
 import { motion } from "motion/react"
 import { FiArrowLeft, FiArrowRight, FiEye } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
 import PreviewResume from '../components/resume/PreviewResume';
+import { WorkspaceNavToggle } from '../components/WorkspaceShell'
 const STEPS = [
   { step: 1, title: "Personal Information", subtitle: "Your basic contact details" },
   { step: 2, title: "Professional Summary", subtitle: "A quick intro about yourself" },
@@ -49,10 +50,13 @@ function ResumeBuilder({user , setUser}) {
                 transition={{ duration: 0.5, ease: "easeOut" }}
         className='sticky top-0 z-20 border-b border-black/8 bg-white/80 backdrop-blur-xl'>
             <div className='mx-auto flex h-12 max-w-7xl items-center justify-between px-3 sm:px-5'>
+                <div className="flex items-center gap-2">
+                  <WorkspaceNavToggle />
                 <div onClick={()=>navigate("/dashboard")}
                  className='flex cursor-pointer items-center gap-1.5'>
                     <span className='text-sm font-extrabold sm:text-base text-[#0A0A0A]'>FresherAI</span>
                     <span className='hidden rounded bg-black/5 px-1.5 py-0.5 text-[10px] text-black/50 sm:block'>Resume Builder</span>
+                </div>
                 </div>
 
                 <button onClick={()=>setShowPreview(true)} className='flex h-8 items-center justify-center  rounded-lg border border-black/15 text-black/60 transition px-2 hover:border-[#0A0A0A] hover:text-[#0A0A0A]'>
@@ -67,13 +71,14 @@ function ResumeBuilder({user , setUser}) {
 
         <div className='flex-1 px-3 py-4 sm:px-6 sm:py-8'>
           <div className='mx-auto w-full max-w-2xl'>
-            <div className='mb-4'>
+            <div className='mb-5'>
+              <p className='text-[10px] font-semibold uppercase tracking-[.14em] text-slate-500 mb-1'>Resume Builder</p>
               <div className='flex items-center justify-between mb-1.5'>
-                <p className='text-[10px] text-black/40 font-medium'>
+                <p className='text-[10px] text-slate-500 font-medium'>
                 STEP {currentStep} OF {TOTAL_STEPS} 
                 </p>
 
-                <p className='hidden text-[10px] text-black/40 sm:block'>
+                <p className='hidden text-[10px] text-slate-500 sm:block'>
                 {Math.round(progressPct)}% complete
                 </p>
               </div>
@@ -83,13 +88,15 @@ function ResumeBuilder({user , setUser}) {
               </div>
 
               <div className='mt-3'>
-                <h2 className='text-xl font-bold sm:text-2xl'>{activeStep.title}</h2>
-                <p className='mt-1 text-xs text-black/45 sm:text-sm'>{activeStep.subtitle}</p>
+                <h2 className='text-xl font-semibold tracking-tight text-slate-950 sm:text-2xl'>{activeStep.title}</h2>
+                <p className='mt-1 text-sm text-slate-600'>{activeStep.subtitle}</p>
               </div>
             </div>
 
             <div className='border-t border-black/8 mb-4'/>
-             <ResumeForm step={currentStep} data={data} setData={setData}/>
+             <div className='rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6'>
+               <ResumeForm step={currentStep} data={data} setData={setData}/>
+             </div>
 
              <div className='border-t border-black/8 mt-6 mb-4'/>
 
@@ -102,8 +109,8 @@ function ResumeBuilder({user , setUser}) {
               disabled={currentStep === 1}
                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border transition-all
                 ${currentStep === 1
-                  ? "border-black/8 text-black/25 cursor-not-allowed"
-                  : "border-black/20 text-black/60 hover:border-black/40 hover:text-[#0A0A0A]"
+                ? "border-slate-200 text-slate-300 cursor-not-allowed"
+                  : "border-slate-300 text-slate-700 hover:border-black hover:text-black"
                 }`}>
                   <FiArrowLeft size={15}/>
                   <span className='hidden sm:block'>Previous</span>
@@ -124,12 +131,12 @@ function ResumeBuilder({user , setUser}) {
               </div>
 
               {isLastStep ? (
-                <button onClick={()=>setShowPreview(true)} className='flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#000000]/90 backdrop-blur-2xl border border-white/10 text-white shadow-[0_8px_24px_rgba(0,0,0,0.25)] hover:border-white/20 transition-all'>
+                <button onClick={()=>setShowPreview(true)} className='flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-black text-white shadow-sm hover:bg-neutral-800 transition-all'>
                   <FiEye size={13}/>
                   <span className='hidden sm:block'>Preview Resume</span>
                 </button>
               ):(
-              <button onClick={goNext} className='flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#000000]/90 backdrop-blur-2xl border border-white/10 text-white shadow-[0_8px_24px_rgba(0,0,0,0.25)] hover:border-white/20 transition-all'>
+              <button onClick={goNext} className='flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-black text-white shadow-sm hover:bg-neutral-800 transition-all'>
                   <span className='hidden sm:block'>Next</span><FiArrowRight size={15}/></button>
               )}
              </div>

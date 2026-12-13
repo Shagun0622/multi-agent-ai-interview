@@ -1,7 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { FiArrowLeft } from 'react-icons/fi'
 import DownloadBtn from './DownloadBtn'
 import ATSTemplate from './ATSTemplate'
+import { WorkspaceNavToggle } from '../WorkspaceShell'
 
 function PreviewResume({ data, onBack, user, setUser }) {
     const resumeRef = useRef(null)
@@ -34,11 +35,14 @@ function PreviewResume({ data, onBack, user, setUser }) {
             {/* header */}
             <div className='sticky top-0 z-20 border-b border-black/8 bg-white/80 backdrop-blur-xl'>
                 <div className='mx-auto flex max-w-7xl flex-col gap-3 px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5'>
-                    <div>
+                    <div className="flex items-center gap-2">
+                        <WorkspaceNavToggle />
+                        <div>
                         <h2 className='text-base font-bold sm:text-lg'>Resume Preview</h2>
                         <p className='mt-0.5 text-[10px] text-gray-400 sm:text-xs'>
                             Review your resume before downloading
                         </p>
+                        </div>
                     </div>
 
                     <div className='flex items-center justify-between lg:justify-end gap-2.5'>
@@ -63,7 +67,7 @@ function PreviewResume({ data, onBack, user, setUser }) {
                         transformOrigin: "top center"
                     }}
                     >
-                        <div ref={resumeRef} className='rounded-md bg-white shadow-[0_0_50px_rgba(0,0,0,.6)]'>
+                        <div ref={resumeRef} className='rounded-md bg-white shadow-[0_8px_30px_rgba(0,0,0,.12)] ring-1 ring-black/10'>
                             <ATSTemplate data={data}/>
                         </div>
 

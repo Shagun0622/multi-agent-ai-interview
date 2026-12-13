@@ -1,11 +1,11 @@
-import React from 'react'
 import { AnimatePresence, motion } from "motion/react"
 import { GiArtificialHive, GiTwoCoins } from 'react-icons/gi'
-import { FiFileText, FiLogOut, FiMap, FiPlus, FiSidebar, FiStar } from 'react-icons/fi'
-import { useNavigate } from "react-router-dom"
+import { FiFileText, FiGrid, FiLogOut, FiMap, FiPlus, FiSidebar, FiStar } from 'react-icons/fi'
+import { useLocation, useNavigate } from "react-router-dom"
 import { FaCirclePlus } from "react-icons/fa6";
 
 const NAV_ITEMS = [
+    { icon: <FiGrid size={15} />, label: "Overview", path: "/dashboard" },
     {
         icon: <FiFileText size={15} />,
         label: "Resume Builder",
@@ -35,6 +35,7 @@ function Sidebar({
     setMoblieOpen
 }) {
     const navigate = useNavigate()
+    const location = useLocation()
     const avatar = user?.name ? user.name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2) : "U"
 
 
@@ -44,7 +45,7 @@ function Sidebar({
                 }`}>
                 {sidebarOpen && (
                     <div className='flex items-center gap-2.5'>
-                        <div className='w-7 h-7 rounded-lg bg-[#000000] flex items-center justify-center shrink-0 shadow-[0_4px_14px_rgba(0,0,0,0.25)]'><GiArtificialHive size={19} color='white' /></div>
+                        <div className='w-7 h-7 rounded-lg bg-black flex items-center justify-center shrink-0 shadow-sm'><GiArtificialHive size={19} color='white' /></div>
                         <motion.span
                             initial={{ opacity: 0, x: -6 }}
                             animate={{ opacity: 1, x: 0 }}
@@ -55,6 +56,7 @@ function Sidebar({
                 )}
                 <div className='flex items-center '>
                     <motion.button
+                        aria-label={sidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.95 }}
                         onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -81,7 +83,7 @@ function Sidebar({
                     onClick={onNewInterview}
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}
-                    className={`w-full flex items-center gap-2 bg-[#000000] text-white font-semibold rounded-lg py-2 transition-all shadow-[0_4px_14px_rgba(0,0,0,0.25)] cursor-pointer hover:bg-[#1a1a1a] ${sidebarOpen ? "px-2.5 " : "justify-center px-0"
+                    className={`w-full flex items-center gap-2 bg-black text-white font-semibold rounded-lg py-2 transition-all shadow-sm cursor-pointer hover:bg-neutral-800 ${sidebarOpen ? "px-2.5 " : "justify-center px-0"
                         }`}>
                     <FiPlus size={14} className='shrink-0' />
                     <AnimatePresence>
@@ -105,7 +107,7 @@ function Sidebar({
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.13 }}
                         className='px-3 pt-2.5 pb-1 text-[10px] font-semibold uppercase tracking-widest text-black/30'>
-                        Agents
+                        Workspace
 
                     </motion.p>}
             </AnimatePresence>
@@ -119,7 +121,9 @@ function Sidebar({
                         }}
                         whileHover={{ x: sidebarOpen ? 3 : 0 }}
                         transition={{ duration: 0.13 }}
-                        className={`flex items-center gap-2.5 rounded-lg py-2 transition-all text-xs font-medium text-black/45 hover:text-[#0A0A0A] hover:bg-black/5 cursor-pointer ${sidebarOpen ? "px-2.5 " : "justify-center px-0"
+                        title={!sidebarOpen ? nav.label : undefined}
+                        aria-current={location.pathname === nav.path ? "page" : undefined}
+                        className={`flex items-center gap-2.5 rounded-lg py-2 transition-all text-xs font-medium cursor-pointer ${location.pathname === nav.path ? "bg-neutral-100 text-black" : "text-slate-600 hover:text-slate-950 hover:bg-slate-100"} ${sidebarOpen ? "px-2.5 " : "justify-center px-0"
                             }`}>
                         <span className='shrink-0'>{nav.icon}</span>
 
@@ -145,18 +149,18 @@ function Sidebar({
                             exit={{ opacity: 0 }}
                             transition={{ duration: 0.13 }}
                             onClick={() => navigate("/billing")}
-                            className='group flex cursor-pointer items-center justify-between gap-2.5 rounded-lg border border-white/10 bg-[#000000]/90 backdrop-blur-2xl px-2.5 py-1.5 mb-2.5 transition-all hover:border-white/20 shadow-[0_8px_24px_rgba(0,0,0,0.2)]'>
+                            className='group mb-2.5 flex cursor-pointer items-center justify-between gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 transition-all hover:border-slate-400'>
                             <div className='flex items-center gap-1.5'>
-                                <GiTwoCoins size={15} className='text-yellow-500 shrink-0' />
+                                <GiTwoCoins size={15} className='text-slate-600 shrink-0' />
 
                                 <div className='flex flex-col'>
-                                    <span className='text-[9px] uppercase tracking-wider text-white/40 font-medium'>Interview Coins</span>
-                                    <span className='text-xs font-bold text-white'>{user?.interviewCoin}</span>
+                                    <span className='text-[9px] uppercase tracking-wider text-slate-500 font-medium'>Interview Coins</span>
+                                    <span className='text-xs font-bold text-slate-900'>{user?.interviewCoin}</span>
                                 </div>
                             </div>
 
                             <div className='flex items-center justify-center'>
-                                <FaCirclePlus size={16} className='text-white/70 transition-transform duration-200 group-hover:scale-110' />
+                                <FaCirclePlus size={16} className='text-slate-500 transition-transform duration-200 group-hover:scale-110' />
                             </div>
 
 
@@ -164,8 +168,8 @@ function Sidebar({
                 </AnimatePresence>
 
                 <div className={`flex items-center gap-2 ${sidebarOpen ? "" : "justify-center"}`}>
-                    <div className='w-7 h-7 rounded-full bg-[#000000] flex items-center justify-center shrink-0'>
-                        <span className='text-white font-bold text-[10px]'>
+                    <div className='w-7 h-7 rounded-full bg-neutral-200 flex items-center justify-center shrink-0'>
+                        <span className='text-neutral-800 font-bold text-[10px]'>
                             {avatar}
 
                         </span>

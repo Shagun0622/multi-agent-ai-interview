@@ -1,4 +1,3 @@
-import React from 'react'
 import { AnimatePresence, motion } from "motion/react"
 import { FiCheck, FiChevronDown, FiClock, FiFileText, FiSend, FiX, FiZap } from 'react-icons/fi'
 import { useNavigate } from 'react-router-dom'
@@ -9,6 +8,7 @@ import api from '../utils/axios'
 import { useSelector } from 'react-redux'
 import { useEffect } from 'react'
 import RoadmapResult from '../components/roadmap/RoadmapResult'
+import { WorkspaceNavToggle } from '../components/WorkspaceShell'
 const PACKAGE_OPTIONS = ["10 LPA", "15 LPA", "20 LPA", "30 LPA", "40 LPA"];
 function Roadmap({ user, setUser }) {
     const navigate = useNavigate()
@@ -99,10 +99,13 @@ getAllRoadmaps()
                 transition={{ duration: 0.5, ease: "easeOut" }}
                 className='sticky top-0 z-20 border-b border-black/8 bg-white/80 backdrop-blur-xl'>
                 <div className='mx-auto flex h-12 max-w-7xl items-center justify-between px-3 sm:px-5'>
+                    <div className='flex items-center gap-2'>
+                    <WorkspaceNavToggle />
                     <div onClick={() => navigate("/dashboard")}
                         className='flex cursor-pointer items-center gap-1.5'>
                         <span className='text-sm font-extrabold sm:text-base text-[#0A0A0A]'>FresherAI</span>
                         <span className='hidden rounded bg-black/5 px-1.5 py-0.5 text-[10px] text-black/50 sm:block'>Roadmap Builder</span>
+                    </div>
                     </div>
 
                     <button onClick={() => setHistoryOpen(!historyOpen)} className='flex h-8 items-center justify-center gap-1  rounded-lg border border-black/15 text-black/60 transition px-2 hover:border-[#0A0A0A] hover:text-[#0A0A0A] text-[10px]'>
@@ -114,8 +117,8 @@ getAllRoadmaps()
 
             </motion.nav>
 
-            <main className='flex-1 overflow-y-auto pb-28 sm:pb-32 pt-16 sm:pt-20'>
-                <div className='max-w-3xl mx-auto px-3 sm:px-4 pt-5 sm:pt-6'>
+            <main className='flex-1 overflow-y-auto pb-28 sm:pb-32 pt-5 sm:pt-7'>
+                <div className='max-w-3xl mx-auto px-3 sm:px-4'>
                     <AnimatePresence mode='wait'>
                         {!roadmap ? (
                             <motion.div
@@ -124,20 +127,19 @@ getAllRoadmaps()
                                 exit={{ opacity: 0, scale: 0.97 }}
                                 transition={{ duration: 0.4 }}
                                 className='flex flex-col items-center justify-center min-h-[60vh] text-center px-2 sm:px-4'>
-                                <div className='text-4xl sm:text-5xl mb-4 sm:mb-5'>
-                                    <BsRocketTakeoff className='text-gray-700' />
-
+                                <div className='mb-5 sm:mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-neutral-200 bg-neutral-50 text-3xl text-neutral-800 shadow-sm'>
+                                    <BsRocketTakeoff />
                                 </div>
 
-                                <h3 className='text-xl sm:text-2xl font-bold text-[#0A0A0A] mb-2'>AI Roadmap Generator</h3>
+                                <h3 className='text-xl sm:text-2xl font-semibold tracking-tight text-slate-950 mb-2'>Build your next-step <span className='font-script text-neutral-500'>roadmap</span></h3>
 
-                                <p className='text-black/45 text-sm max-w-xs sm:max-w-md mb-1'> Generate a personalised roadmap for your dream job.</p>
+                                <p className='text-slate-600 text-sm max-w-xs sm:max-w-md mb-1'>Create a focused plan around your target role.</p>
 
-                                <p className='text-black/35 text-xs sm:text-sm max-w-xs sm:max-w-md'>
-                                    Choose a role and let AI build a complete learning path.
+                                <p className='text-slate-500 text-xs sm:text-sm max-w-xs sm:max-w-md'>
+                                    Choose a role and compensation goal to organize the skills you want to develop.
                                 </p>
 
-                                {error && <p className="mt-4 text-xs text-red-500 max-w-xs sm:max-w-md">{error}</p>}
+                                {error && <p className="mt-4 text-xs text-slate-700 max-w-xs sm:max-w-md">{error}</p>}
 
                                 <div className='mt-6 sm:mt-8 grid grid-cols-3 gap-2 sm:gap-3 w-full max-w-xs sm:max-w-sm'>
                                     {
@@ -147,9 +149,8 @@ getAllRoadmaps()
                                                 onClick={() => setRole(r)}
                                                 whileHover={{ y: -2 }}
                                                 whileTap={{ scale: 0.97 }}
-                                                className='relative overflow-hidden text-xs py-2 sm:py-2.5 px-2 sm:px-3 rounded-xl bg-[#000000]/90 backdrop-blur-2xl border border-white/10 text-white/55 hover:text-white hover:border-white/25 shadow-[0_4px_14px_rgba(0,0,0,0.18)] transition-all'>
-                                                <div className='absolute inset-0 bg-gradient-to-br from-white/[0.07] via-transparent to-transparent pointer-events-none' />
-                                                <span className='relative'>{r}</span>
+                                                className={`text-xs py-2 sm:py-2.5 px-2 sm:px-3 rounded-lg border transition-all ${role === r ? "border-black bg-black text-white shadow-sm" : "border-slate-200 bg-white text-slate-700 hover:border-slate-500 hover:bg-slate-50 hover:text-black"}`}>
+                                                <span>{r}</span>
 
                                             </motion.button>
                                         ))
@@ -172,20 +173,21 @@ getAllRoadmaps()
 
             </main>
 
-            <div className='fixed bottom-0 left-0 right-0 z-30 pb-3 sm:pb-4 pt-3 px-3 sm:px-4 bg-gradient-to-t from-white via-white/95 to-transparent'>
+            <div className='fixed bottom-0 left-0 right-0 z-30 pb-3 sm:pb-4 pt-3 px-3 sm:px-4 bg-gradient-to-t from-white via-white/95 to-transparent md:left-[var(--sidebar-width)]'>
                 <div className='max-w-3xl mx-auto'>
                     <motion.div
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2 }}
-                        className='relative overflow-visible flex items-center gap-1.5 sm:gap-2 p-1.5 sm:p-2 rounded-xl sm:rounded-2xl bg-[#000000]/90 backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.25)]'>
+                        className='relative overflow-visible flex items-center gap-1.5 sm:gap-2 p-1.5 sm:p-2 rounded-xl bg-white border border-slate-300 shadow-[0_8px_28px_rgba(0,0,0,.10)]'>
 
                         <input
                             type='text'
-                            placeholder='Backend Developer'
+                            aria-label='Target role'
+                            placeholder='Target role, e.g. Backend Developer'
                             onChange={(e) => setRole(e.target.value)}
                             value={role}
-                            className='relative flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-white placeholder-white/30 outline-none px-2 py-1.5' />
+                            className='relative flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-slate-900 placeholder-slate-400 outline-none px-2 py-2 focus-visible:ring-2 focus-visible:ring-neutral-300 rounded-md' />
 
                         <div className='relative'>
                             <motion.button
@@ -193,7 +195,7 @@ getAllRoadmaps()
                                 whileHover={{ scale: 1.02 }}
                                 whileTap={{ scale: 0.97 }}
                                 onClick={() => setPackageOpen(!packageOpen)}
-                                className='relative flex items-center gap-1 text-xs px-2.5 py-2 rounded-xl border border-white/10 text-white/60 hover:text-white/90 hover:border-white/20 transition-all whitespace-nowrap bg-white/5'>
+                                className='relative flex items-center gap-1 text-xs px-2.5 py-2 rounded-lg border border-slate-300 text-slate-700 hover:text-black hover:border-black transition-all whitespace-nowrap bg-white'>
                                 {targetPackage}
                                 <FiChevronDown size={11} className={`transition-transform ${packageOpen ? "rotate-180" : ""}`} />
 
@@ -207,7 +209,7 @@ getAllRoadmaps()
                                         animate={{ opacity: 1, y: 0, scale: 1 }}
                                         exit={{ opacity: 0, y: 6, scale: 0.97 }}
                                         transition={{ duration: 0.15 }}
-                                        className='absolute bottom-full mb-4 right-0 w-28 rounded-xl overflow-hidden border border-white/10 bg-[#0A0A0A] shadow-[0_8px_24px_rgba(0,0,0,0.35)] z-10 '>
+                                        className='absolute bottom-full mb-3 right-0 w-28 rounded-lg overflow-hidden border border-slate-200 bg-white shadow-xl z-10 '>
                                         {
                                             PACKAGE_OPTIONS.map((pkg) => (
                                                 <button key={pkg}
@@ -216,8 +218,8 @@ getAllRoadmaps()
                                                         setPackageOpen(false)
                                                     }}
                                                     className={`w-full text-left text-xs px-3 py-2 transition-colors ${pkg === targetPackage
-                                                        ? "bg-white/10 text-white"
-                                                        : "text-white/55 hover:bg-white/5 hover:text-white/90"
+                                                        ? "bg-slate-100 text-black font-semibold"
+                                                        : "text-slate-600 hover:bg-slate-50 hover:text-black"
                                                         }`}>
                                                     {pkg}
 
@@ -236,8 +238,8 @@ getAllRoadmaps()
                             type='button'
                             onClick={() => setUseResume(!useResume)}
                             className={`flex items-center text-xs gap-1 px-2 py-2 rounded-xl ${useResume
-                                ? "bg-emerald-500/10 text-emerald-400"
-                                : "bg-white/5 text-white/60"
+                                ? "bg-black text-white"
+                                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                                 }`}>
                             {useResume ? (
                                 <>
@@ -258,7 +260,7 @@ getAllRoadmaps()
                             whileTap={{ scale: 0.97 }}
                             disabled={loading || !role.trim()}
                             onClick={handleGenerate}
-                            className='relative flex items-center gap-1.5 text-xs px-3 sm:px-4 py-2 rounded-xl font-semibold text-[#0A0A0A] bg-white hover:bg-white/90 shadow-[0_2px_10px_rgba(255,255,255,0.12)] transition-all disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap'>
+                            className='relative flex items-center gap-1.5 text-xs px-3 sm:px-4 py-2 rounded-lg font-semibold text-white bg-black hover:bg-neutral-800 transition-all disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap'>
                             {loading ? (
                                 <>
                                     <motion.span
@@ -320,14 +322,14 @@ getAllRoadmaps()
                                                     <button key={i} onClick={()=>{
                                                         getRoadmapById(h._id);
                                                         setHistoryOpen(false)
-                                                    }} className='relative overflow-hidden text-left p-4 rounded-xl bg-[#000]/90 border border-white/10'>
-                                                        <h3 className='text-white font-semibold'>{h.title}</h3>
+                                                    }} className='relative overflow-hidden text-left p-4 rounded-xl bg-white border border-slate-200 hover:border-slate-400'>
+                                                        <h3 className='text-slate-900 font-semibold'>{h.title}</h3>
                                                         <div className='flex justify-between items-center my-1'>
-                                                            <span className='text-violet-400 text-xs'>{h.targetPackage}</span>
-                                                            <p className='text-xs text-white/40'>{h.duration}</p>
+                                                            <span className='text-slate-600 text-xs'>{h.targetPackage}</span>
+                                                            <p className='text-xs text-slate-500'>{h.duration}</p>
                                                         </div>
 
-                                                        <p className='text-xs text-white/30 mt-1'>
+                                                        <p className='text-xs text-slate-400 mt-1'>
                                                         {new Date(h.createdAt).toLocaleDateString()}</p>
 
                                                     </button>

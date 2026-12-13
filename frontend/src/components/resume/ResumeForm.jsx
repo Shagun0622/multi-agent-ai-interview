@@ -1,4 +1,3 @@
-import React from 'react'
 import { FiPlus, FiTrash2 } from 'react-icons/fi'
 
 function Input({label, value, onChange, placeholder, type = "text"}){
@@ -39,7 +38,7 @@ function EntryCard({ children, onRemove }){
     return(
         <div className='relative overflow-hidden bg-[#F8F9FA] border-2 border-black/15 rounded-xl p-3 shadow-[0_2px_10px_rgba(0,0,0,0.05)]'>
             <button onClick={onRemove}
-            className='absolute top-2.5 right-2.5 z-10 text-black/35 hover:text-red-500 transition-colors'>
+            className='absolute top-2.5 right-2.5 z-10 text-black/35 hover:text-black transition-colors'>
             <FiTrash2 size={13}/>
             </button>
             <div className='relative flex flex-col gap-2.5 pr-6'>{children}</div>

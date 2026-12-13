@@ -1,4 +1,3 @@
-import React from 'react'
 import { motion } from "motion/react"
 import { FiArrowLeft, FiArrowRight, FiBriefcase, FiCheck, FiCheckCircle, FiFileText, FiUploadCloud } from 'react-icons/fi'
 import { useNavigate } from 'react-router-dom'
@@ -8,6 +7,7 @@ import { useCoins } from '../../apis/user.api'
 import api from '../../utils/axios'
 import { setResume } from '../../redux/resumeSlice'
 import { startInterview } from '../../apis/interview.api'
+import { WorkspaceNavToggle } from '../WorkspaceShell'
 function Step1setup({ user, setUser }) {
     const navigate = useNavigate()
     const dispatch = useDispatch()
@@ -86,25 +86,27 @@ function Step1setup({ user, setUser }) {
                 initial={{ opacity: 0, y: 25 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45 }}
-                className='w-full max-w-4xl bg-[#0E1016] border border-white/10 rounded-2xl sm:rounded-[24px] overflow-hidden grid lg:grid-cols-[40%_60%] shadow-[0_0_60px_rgba(255,255,255,.03)]'>
+                className='w-full max-w-4xl bg-[#111111] border border-white/10 rounded-2xl overflow-hidden grid lg:grid-cols-[40%_60%] shadow-[0_16px_48px_rgba(0,0,0,.12)]'>
 
                 {/* left */}
 
                 <div className='p-5 sm:p-7 border-b lg:border-b-0 lg:border-r border-white/5 flex flex-col justify-start gap-4'>
 
                     <div>
+                        <div className="flex items-center gap-2">
+                        <WorkspaceNavToggle className="text-white/70 hover:text-white hover:bg-white/10" />
                         <div onClick={() => navigate("/dashboard")} className='inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 cursor-pointer'>
                             <FiArrowLeft size={12} />
                             <span className='text-xs text-zinc-300'>Back</span>
                         </div>
+                        </div>
                         <h2 className='mt-4 text-xl sm:text-2xl font-bold text-white leading-snug'>
-                            WelCome back,<br />
+                            Welcome back,<br />
                             {user?.name}
                         </h2>
 
                         <p className='mt-2 text-xs sm:text-sm leading-6 text-zinc-400'>
-                            Practice realistic AI interviews, receive instant feedback,
-                            and improve before your next job interview.
+                            Prepare for your next interview with role-specific questions and feedback on your responses.
                         </p>
                     </div>
 
@@ -149,7 +151,7 @@ function Step1setup({ user, setUser }) {
                                     onChange={(e) => setRole(e.target.value)}
                                     value={role}
                                     placeholder='Backend Developer'
-                                    className='w-full h-11 rounded-xl bg-[#17181E] border border-white/10 pl-10 pr-4 text-sm text-white outline-none focus:border-white/30 transition' />
+                                    className='w-full h-11 rounded-lg bg-[#1f1f1f] border border-white/15 pl-10 pr-4 text-sm text-white outline-none focus:border-white/50 transition' />
                             </div>
                         </div>
 
@@ -157,7 +159,7 @@ function Step1setup({ user, setUser }) {
 
                         <div>
                             <label className='text-xs font-medium text-zinc-400'>Interview Type</label>
-                            <div className='mt-1.5 flex rounded-xl bg-[#17181E] p-1 border border-white/10'>
+                            <div className='mt-1.5 flex rounded-lg bg-[#1f1f1f] p-1 border border-white/10'>
                                 {
                                     ["technical", "hr"].map((item) => (
                                         <button key={item}
@@ -174,7 +176,7 @@ function Step1setup({ user, setUser }) {
 
                         {/* resume toggle */}
 
-                        <div className='rounded-xl border border-white/10 bg-[#17181E] p-4'>
+                        <div className='rounded-xl border border-white/10 bg-[#1f1f1f] p-4'>
                             <div className='flex items-center justify-between '>
                                 <div>
                                     <h2 className='text-sm font-medium text-white'>Use Resume</h2>
@@ -197,10 +199,10 @@ function Step1setup({ user, setUser }) {
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
 
-                                className='rounded-xl border border-green-500/20 bg-green-500/5 p-4'>
+                                className='rounded-xl border border-slate-200 bg-slate-50 p-4'>
                                 <div className='flex items-center gap-3'>
 
-                                    <div className='w-9 h-9 shrink-0 rounded-lg bg-green-500 flex items-center justify-center'>
+                                    <div className='w-9 h-9 shrink-0 rounded-lg bg-black flex items-center justify-center'>
                                         <FiFileText size={15} className='text-white' />
                                     </div>
                                     <div className='flex-1 min-w-0'>
@@ -209,7 +211,7 @@ function Step1setup({ user, setUser }) {
                                             Resume detected successfully.
                                         </p>
                                     </div>
-                                    <FiCheckCircle size={18} className='text-green-400 shrink-0' />
+                                    <FiCheckCircle size={18} className='text-slate-600 shrink-0' />
 
                                 </div>
 
@@ -221,7 +223,7 @@ function Step1setup({ user, setUser }) {
                                 <motion.div
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
-                                    className='rounded-xl border-2 border-dashed border-white/10 bg-[#17181E] p-4'>
+                                    className='rounded-xl border-2 border-dashed border-white/15 bg-[#1f1f1f] p-4'>
 
                                     <label className='cursor-pointer flex flex-col items-center'>
                                         <div className='w-11 h-11 rounded-xl bg-white flex items-center justify-center'><FiUploadCloud size={20} className='text-black' /></div>

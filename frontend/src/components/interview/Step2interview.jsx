@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { useState } from 'react'
 import maleVideo from "../../assets/male-ai.mp4"
 import femaleVideo from "../../assets/female-ai.mp4"
@@ -8,6 +8,7 @@ import CodeEditor from './CodeEditor'
 import Timer from './Timer'
 import { submitAnswer } from '../../apis/interview.api'
 import { useNavigate } from 'react-router-dom'
+import { WorkspaceNavToggle } from '../WorkspaceShell'
 function Step2interview({ interviewData, user }) {
 const navigate = useNavigate()
   // ── State ──
@@ -290,7 +291,7 @@ const navigate = useNavigate()
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className='w-full max-w-5xl bg-[#0E1016] border border-white/10 rounded-2xl sm:rounded-[24px] overflow-hidden shadow-[0_0_60px_rgba(255,255,255,.03)] grid lg:grid-cols-[36%_64%]'>
+        className='w-full max-w-5xl bg-[#111111] border border-white/10 rounded-2xl overflow-hidden shadow-[0_16px_48px_rgba(0,0,0,.12)] grid lg:grid-cols-[36%_64%]'>
         {/* left */}
 
         <div className='flex flex-col border-b lg:border-b-0 lg:border-r border-white/8 p-4 sm:p-5 gap-3'>
@@ -342,7 +343,7 @@ const navigate = useNavigate()
           </div>
 
 
-          <div className='relative rounded-xl overflow-hidden bg-[#17181E] border border-white/8 aspect-video flex items-center justify-center'>
+          <div className='relative rounded-xl overflow-hidden bg-[#1f1f1f] border border-white/10 aspect-video flex items-center justify-center'>
             {cameraOn ?
               <>
                 <video
@@ -373,7 +374,7 @@ const navigate = useNavigate()
               whileHover={{ scale: 1.08 }} 
               whileTap={{ scale: 0.93 }}
               className={`w-10 h-10 rounded-xl flex items-center justify-center border transition-all ${
-                  showMicon ? "bg-white/10 border-white/15 text-white" : "bg-red-500/20 border-red-500/30 text-red-400"
+                  showMicon ? "bg-white/10 border-white/15 text-white" : "bg-white/15 border-white/30 text-white/65"
                 }`}>
                   {showMicon ? <FiMic size={15}/> : <FiMicOff size={15}/>}
 
@@ -406,7 +407,7 @@ const navigate = useNavigate()
 
             <div className='min-h-[14px] flex items-center justify-center'>
               {micOn && isAIPlaying && (
-                <span className="text-[10px] text-red-400/80">Mic paused — AI is speaking</span>)}
+                <span className="text-[10px] text-white/60">Mic paused — AI is speaking</span>)}
             </div>
 
             <span className="text-[10px] text-white/35 text-center">
@@ -423,7 +424,9 @@ const navigate = useNavigate()
 
           <div className='flex items-start justify-between mb-4'>
 
-            <div> 
+            <div className="flex items-start gap-2">
+              <WorkspaceNavToggle className="text-white/70 hover:bg-white/10 hover:text-white" />
+              <div>
               <h2 className='text-base sm:text-lg font-semibold text-white'>
                 AI Interview
               </h2>
@@ -431,6 +434,7 @@ const navigate = useNavigate()
                 <FiClock size={11}/>
                 <span>{question.difficulty}</span>
 
+              </div>
               </div>
             </div>
 
@@ -444,7 +448,7 @@ const navigate = useNavigate()
           <motion.div 
           initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-          className='relative overflow-hidden rounded-xl bg-[#17181E] border border-white/8 p-4 sm:p-5 mb-4'>
+          className='relative overflow-hidden rounded-xl bg-[#1f1f1f] border border-white/10 p-4 sm:p-5 mb-4'>
             <div className='absolute inset-0 bg-gradient-to-br from-white/[0.04] via-transparent to-transparent pointer-events-none'/>
             <div className='relative flex items-center gap-2.5 mb-3'>
               <div className='w-8 h-8 rounded-lg bg-white text-black flex items-center justify-center shrink-0'>
@@ -474,7 +478,7 @@ const navigate = useNavigate()
             rows={5}
             onKeyDown={(e)=>{if(e.ctrlKey && e.key === "Enter") submit()}}
             placeholder='Write your answer here… or speak if mic is on'
-             className='flex-1 w-full rounded-xl bg-[#17181E] border border-white/8 p-4 text-sm text-white outline-none resize-none focus:border-white/25 transition placeholder-white/20'/>
+             className='flex-1 w-full rounded-lg bg-[#1f1f1f] border border-white/10 p-4 text-sm text-white outline-none resize-none focus:border-white/40 transition placeholder-white/30'/>
           </div>
 
           <div className='mt-3 min-h-[0px]'>
@@ -484,8 +488,8 @@ const navigate = useNavigate()
                 initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 ,y:6}}
-                className='rounded-xl border border-green-500/20 bg-green-500/5 p-4 max-h-40 overflow-y-auto'>
-                  <p className='text-xs uppercase tracking-widest text-green-400 mb-2'>AI Feedback</p>
+                className='rounded-xl border border-white/10 bg-white/5 p-4 max-h-40 overflow-y-auto'>
+                  <p className='text-xs uppercase tracking-widest text-white/55 mb-2'>Feedback</p>
                   <p className='text-sm text-zinc-300 leading-6'>{feedback.feedback}</p>
 
                 </motion.div>)}

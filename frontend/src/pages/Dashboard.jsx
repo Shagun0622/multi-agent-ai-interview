@@ -1,16 +1,14 @@
-import React, { useState } from 'react'
-import Sidebar from '../components/Sidebar'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import api from '../utils/axios'
 import { motion } from "motion/react"
-import { FiSidebar } from 'react-icons/fi'
+import { FiPlus } from 'react-icons/fi'
 import { useEffect } from 'react'
 import { getAllInterviews } from '../apis/interview.api'
 import Statbox from '../components/Statbox'
 import InterviewGraph from '../components/InterviewGraph'
-function Dashboard({ user, setUser }) {
-  const [sidebarOpen, setSidebarOpen] = useState(true)
-  const [moblieOpen, setMoblieOpen] = useState(false)
+import { WorkspaceNavToggle } from '../components/WorkspaceShell'
+
+function Dashboard({ user }) {
   const [stats, setStats] = useState({
 
     totalInterviews: 0,
@@ -48,59 +46,24 @@ function Dashboard({ user, setUser }) {
 
   }, [])
 
-  const handleLogout = async () => {
-    try {
-      const response = await api.get("/api/auth/logout")
-
-      if (response.data.success) {
-
-        setUser(null)
-        navigate("/")
-      }
-    } catch (error) {
-      console.log(error)
-    }
-  }
-
-
-
   return (
-    <div className='bg-white min-h-screen text-[#0A0A0A] font-sans flex'>
-      <Sidebar
-        user={user}
-        onNewInterview={() => navigate("/interview")}
-        onLogout={handleLogout}
-        sidebarOpen={sidebarOpen}
-        setSidebarOpen={setSidebarOpen}
-        moblieOpen={moblieOpen}
-        setMoblieOpen={setMoblieOpen}
-      />
-
-      <motion.main className={`flex-1 min-h-screen px-3 sm:px-4 md:px-6 py-4 md:py-6 transition-all duration-300 ${sidebarOpen ? "md:ml-[260px]" : "md:ml-[72px]"
-        }`}>
+      <div className='min-h-screen bg-[#f7f7f7] font-sans text-slate-900'>
+      <motion.main className="min-w-0 min-h-screen px-4 py-5 sm:px-6 md:px-8 md:py-8">
 
         {/* top Area */}
-        <div className='flex items-center justify-between mb-5 md:mb-6'>
+        <div className='flex items-center justify-between mb-6 md:mb-8'>
           <div className='flex items-center gap-2.5'>
 
-            <motion.button
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setMoblieOpen(true)}
-              className='md:hidden text-black/40 hover:text-[#0A0A0A] transition-colors'>
-              <FiSidebar size={17} />
-
-            </motion.button>
-
+            <WorkspaceNavToggle />
 
             <motion.div
               initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
             >
-              <p className='text-black/40 text-[11px] md:text-xs font-medium mb-0.5'>Overview</p>
+              <p className='text-xs font-medium text-slate-500 mb-1'>Your workspace</p>
 
-              <h2 className='text-lg md:text-xl font-bold text-[#0A0A0A]'>Hello, {user?.name?.split(" ")[0]} 👋 </h2>
+              <h2 className='text-xl md:text-2xl font-semibold tracking-tight text-slate-950'>Welcome back, {user?.name?.split(" ")[0]}</h2>
 
 
 
@@ -109,11 +72,12 @@ function Dashboard({ user, setUser }) {
 
 
           </div>
+          <button onClick={() => navigate("/interview")} className="hidden items-center gap-2 rounded-lg bg-black px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-neutral-800 sm:inline-flex">
+            <FiPlus size={16} /> New interview
+          </button>
         </div>
 
-        <div className='h-px bg-black/8 mb-5 md:mb-6' />
-
-        <div className='grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5 md:gap-3'>
+        <div className='grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 md:gap-4'>
 
           <Statbox
             label="Total Interviews"
@@ -183,12 +147,13 @@ function Dashboard({ user, setUser }) {
 
           transition={{ duration: 0.4, delay: 0.3 }}
 
-          className="mb-3 md:mb-4">
+          className="mt-9 mb-4 md:mt-11 md:mb-5">
 
-            <p className='text-black/40 text-[10px] font-semibold uppercase tracking-widest mt-2.5 mb-1'>
+            <p className='text-neutral-500 text-[10px] font-semibold uppercase tracking-[.14em] mb-1.5'>
             Performance</p>
 
-            <h3 className='text-[#0A0A0A] font-bold text-sm md:text-base mb-3 md:mb-4'>Interview History</h3>
+            <h3 className='text-slate-950 font-semibold text-lg tracking-tight'>Interview history</h3>
+            <p className='mt-1 text-sm text-slate-500'>A view of your practice across technical and HR interviews.</p>
 
         </motion.div>
 
